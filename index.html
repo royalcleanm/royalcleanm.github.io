@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Clean Services | Limpieza en Tegucigalpa</title>
+<meta name="description" content="Limpieza de casas, apartamentos y oficinas en Tegucigalpa. Lunes a sábado de 8:00 a.m. a 2:00 p.m. Cotiza gratis por WhatsApp al 8826-1173.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231F2A6B'/%3E%3Cpath d='M3 24 L5 10 L10 16 L15 6 L20 16 L25 10 L27 24 Z' fill='%23F5C518'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul-real: #1F2A6B;
+    --azul-hondo: #141B4A;
+    --guante: #F5C518;
+    --azulejo: #EAF2FA;
+    --junta: #C9DAEC;
+    --tinta: #1A1D2E;
+    --gris: #4A5068;
+    --blanco: #FFFFFF;
+    --whatsapp: #128C4A;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--tinta);
+    background: var(--blanco);
+  }
+  h1, h2, h3 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    line-height: 1.1;
+    margin: 0 0 .5em;
+  }
+  h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
+  h3 { font-size: 1.3rem; font-weight: 600; }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--guante); outline-offset: 3px; border-radius: 4px; }
+  .contenedor { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+  /* Botón de WhatsApp */
+  .boton-wa {
+    display: inline-flex; align-items: center; gap: .6em;
+    background: var(--whatsapp); color: var(--blanco);
+    font-weight: 700; font-size: 1.15rem; text-decoration: none;
+    padding: .85em 1.4em; border-radius: 999px;
+    box-shadow: 0 4px 0 #0B5E31;
+  }
+  .boton-wa:hover { background: #0F7A40; }
+  .boton-wa:active { transform: translateY(3px); box-shadow: 0 1px 0 #0B5E31; }
+  .boton-wa svg { width: 1.4em; height: 1.4em; flex: none; }
+
+  /* Barra superior */
+  .barra { background: var(--azul-hondo); color: var(--blanco); }
+  .barra .contenedor { display: flex; justify-content: space-between; align-items: center; padding-block: .8rem; gap: 1rem; }
+  .marca { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.25rem; display: flex; align-items: center; gap: .5rem; text-decoration: none; }
+  .marca svg { width: 30px; height: 22px; }
+  .barra-tel { font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+  /* Portada: la pared de azulejos */
+  .portada {
+    background-color: var(--azulejo);
+    background-image:
+      linear-gradient(var(--junta) 2px, transparent 2px),
+      linear-gradient(90deg, var(--junta) 2px, transparent 2px);
+    background-size: 56px 56px;
+    padding-block: clamp(3rem, 9vw, 6.5rem);
+    border-bottom: 10px solid var(--guante);
+  }
+  .portada h1 { color: var(--azul-real); max-width: 15ch; }
+  .portada .bajada { font-size: 1.3rem; color: var(--tinta); }
+  .placa {
+    display: inline-block; background: var(--blanco); border: 2px solid var(--azul-real);
+    border-radius: 10px; padding: .9rem 1.2rem; margin: .5rem 0 2rem;
+  }
+  .placa strong { display: block; color: var(--azul-real); font-size: 1.25rem; }
+
+  section { padding-block: clamp(3rem, 7vw, 5rem); }
+
+  /* Lugares que limpiamos */
+  .lugares { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .lugar { border-left: 6px solid var(--guante); padding: .3rem 0 .3rem 1.1rem; }
+  .lugar p { color: var(--gris); margin: 0; }
+
+  .tipos { background: var(--azul-real); color: var(--blanco); }
+  .tipos h2 { color: var(--blanco); }
+  .tipos ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem 2.5rem; }
+  .tipos li h3 { color: var(--guante); }
+  .tipos li p { margin: 0; color: #D7DCF2; }
+
+  /* Pasos: aquí sí es una secuencia, por eso van numerados */
+  .pasos { list-style: none; padding: 0; margin: 2rem 0 0; counter-reset: paso; display: grid; gap: 1.2rem; }
+  .pasos li { counter-increment: paso; display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; align-items: start; }
+  .pasos li::before {
+    content: counter(paso); font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+    width: 3rem; height: 3rem; border-radius: 50%; background: var(--guante); color: var(--azul-hondo);
+    display: grid; place-items: center; font-size: 1.3rem;
+  }
+  .pasos p { margin: 0; color: var(--gris); }
+
+  /* Fotos */
+  .fotos { background: var(--azulejo); }
+  .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .galeria figure { margin: 0; background: var(--blanco); border-radius: 8px; overflow: hidden; }
+  .galeria img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .galeria figcaption { padding: .6rem .8rem; font-size: .95rem; color: var(--gris); }
+  .sin-fotos { margin-top: 1.5rem; padding: 1.5rem; border: 2px dashed var(--junta); border-radius: 8px; background: var(--blanco); }
+  .sin-fotos p { margin: 0; }
+
+  /* Preguntas */
+  details { border-bottom: 1px solid var(--junta); padding-block: 1rem; }
+  summary { font-weight: 700; cursor: pointer; font-size: 1.15rem; }
+  details p { margin: .6rem 0 0; color: var(--gris); }
+
+  /* Cierre */
+  .cierre { background: var(--azul-hondo); color: var(--blanco); text-align: center; }
+  .cierre h2 { color: var(--blanco); }
+  .cierre p { margin-inline: auto; color: #D7DCF2; }
+  .numero { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(2.6rem, 9vw, 4.5rem); color: var(--guante); text-decoration: none; display: block; margin: .2em 0 .4em; }
+  footer { background: var(--azul-hondo); color: #9AA3CC; text-align: center; font-size: .95rem; padding: 1.5rem 16px 2.5rem; border-top: 1px solid #2A3470; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" aria-label="Royal Clean Services, inicio">
+      <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 20 L4 6 L10 12 L15 2 L20 12 L26 6 L28 20 Z" fill="#F5C518"/></svg>
+      Royal Clean Services
+    </a>
+    <a class="barra-tel" href="https://wa.me/50488261173">8826-1173</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <div class="contenedor">
+      <h1>Limpieza de casas, apartamentos y oficinas en Tegucigalpa</h1>
+      <p class="bajada">Un equipo de confianza llega a tu casa u oficina y la deja lista. Escríbenos y te damos el precio sin compromiso.</p>
+      <div class="placa">
+        <strong>Lunes a sábado</strong>
+        8:00 a.m. a 2:00 p.m.
+      </div>
+      <div>
+        <a class="boton-wa" href="https://wa.me/50488261173?text=Hola%2C%20quiero%20cotizar%20una%20limpieza">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Cotizar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="contenedor">
+      <h2>¿Dónde limpiamos?</h2>
+      <div class="lugares">
+        <div class="lugar">
+          <h3>Casas</h3>
+          <p>Salas, cuartos, cocina, baños y patios.</p>
+        </div>
+        <div class="lugar">
+          <h3>Apartamentos</h3>
+          <p>Ideal para antes o después de una mudanza.</p>
+        </div>
+        <div class="lugar">
+          <h3>Oficinas</h3>
+          <p>Escritorios, pisos, baños y áreas comunes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tipos">
+    <div class="contenedor">
+      <h2>Tipos de limpieza</h2>
+      <ul>
+        <li>
+          <h3>Limpieza general</h3>
+          <p>Barrer, trapear, sacudir y ordenar para el día a día.</p>
+        </li>
+        <li>
+          <h3>Limpieza profunda</h3>
+          <p>Esquinas, debajo de muebles, ventanas y lugares que no se limpian seguido.</p>
+        </li>
+        <li>
+          <h3>Cocinas y baños</h3>
+          <p>Quitamos grasa, sarro y manchas de azulejos, lavamanos y estufas.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="contenedor">
+      <h2>Cómo contratarnos</h2>
+      <ol class="pasos">
+        <li><div><h3>Escríbenos por WhatsApp</h3><p>Cuéntanos qué lugar es, cuántos cuartos o baños tiene y en qué colonia está.</p></div></li>
+        <li><div><h3>Recibe tu precio</h3><p>Te decimos cuánto cuesta y qué día podemos llegar.</p></div></li>
+        <li><div><h3>Llegamos y limpiamos</h3><p>Nuestro equipo llega a la hora acordada, entre 8:00 a.m. y 2:00 p.m.</p></div></li>
+        <li><div><h3>Revisa el resultado</h3><p>Antes de irnos recorres el lugar con nosotros para ver que todo quedó bien.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fotos" id="fotos">
+    <div class="contenedor">
+      <h2>Nuestro trabajo</h2>
+      <p>Fotos reales de lugares que hemos limpiado.</p>
+      <div class="galeria" id="galeria"></div>
+      <div class="sin-fotos" id="sin-fotos" hidden>
+        <p>Pronto subiremos fotos de antes y después. Mientras tanto, pídenos ejemplos por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="contenedor">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Cuánto cuesta una limpieza?</summary>
+        <p>Depende del tamaño del lugar y del tipo de limpieza. Escríbenos por WhatsApp y te damos el precio exacto sin compromiso.</p>
+      </details>
+      <details>
+        <summary>¿En qué horario trabajan?</summary>
+        <p>De lunes a sábado, de 8:00 a.m. a 2:00 p.m.</p>
+      </details>
+      <details>
+        <summary>¿A qué zonas van?</summary>
+        <p>Trabajamos en Tegucigalpa. Dinos tu colonia y te confirmamos.</p>
+      </details>
+      <details>
+        <summary>¿Tengo que estar presente?</summary>
+        <p>Recomendamos que tú o alguien de confianza esté al inicio y al final para revisar el trabajo.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cierre">
+    <div class="contenedor">
+      <h2>¿Listo para tener tu lugar limpio?</h2>
+      <p>Escríbenos y te respondemos con tu precio.</p>
+      <a class="numero" href="https://wa.me/50488261173?text=Hola%2C%20quiero%20cotizar%20una%20limpieza">8826-1173</a>
+      <a class="boton-wa" href="https://wa.me/50488261173?text=Hola%2C%20quiero%20cotizar%20una%20limpieza">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Royal Clean Services · Tegucigalpa, Honduras
+</footer>
+
+<script>
+  // ===== FOTOS =====
+  // Para agregar fotos: guárdalas en la carpeta "fotos" y escribe aquí
+  // el nombre del archivo y una descripción corta. Ejemplo:
+  // { archivo: "cocina-antes-despues.jpg", texto: "Cocina en colonia Kennedy" },
+  const fotos = [
+  ];
+
+  const galeria = document.getElementById("galeria");
+  if (fotos.length === 0) {
+    document.getElementById("sin-fotos").hidden = false;
+  } else {
+    for (const foto of fotos) {
+      const figura = document.createElement("figure");
+      const img = document.createElement("img");
+      img.src = "fotos/" + foto.archivo;
+      img.alt = foto.texto;
+      img.loading = "lazy";
+      const pie = document.createElement("figcaption");
+      pie.textContent = foto.texto;
+      figura.append(img, pie);
+      galeria.append(figura);
+    }
+  }
+</script>
+</body>
+</html>
