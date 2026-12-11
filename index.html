@@ -129,7 +129,34 @@
 
   /* ===== TEMA DE NAVIDAD =====
      Para quitarlo: borra la palabra "navidad" de <body class="navidad"> */
-  .adorno-navidad, .nieve-suelo, #nieve { display: none; }
+  .adorno-navidad, .nieve-suelo, #nieve, .luces, .gorro, .solo-navidad { display: none; }
+  .navidad .solo-navidad { display: block; }
+
+  /* Guirnalda de luces */
+  .navidad .luces {
+    display: block; position: absolute; top: 0; left: 0; right: 0; height: 30px; z-index: 2; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30'%3E%3Cpath d='M0 4 Q40 18 80 4 T160 4' fill='none' stroke='%23314A36' stroke-width='2'/%3E%3Crect x='18' y='8' width='4' height='4' fill='%23555'/%3E%3Cellipse cx='20' cy='17' rx='4' ry='6' fill='%23E5303A'/%3E%3Crect x='58' y='8' width='4' height='4' fill='%23555'/%3E%3Cellipse cx='60' cy='17' rx='4' ry='6' fill='%23F5C518'/%3E%3Crect x='98' y='8' width='4' height='4' fill='%23555'/%3E%3Cellipse cx='100' cy='17' rx='4' ry='6' fill='%232FA84F'/%3E%3Crect x='138' y='8' width='4' height='4' fill='%23555'/%3E%3Cellipse cx='140' cy='17' rx='4' ry='6' fill='%233B9BF6'/%3E%3C/svg%3E") repeat-x;
+    filter: drop-shadow(0 0 4px rgba(255, 230, 150, .7));
+    animation: brillar 2.4s ease-in-out infinite;
+  }
+  @keyframes brillar { 50% { filter: drop-shadow(0 0 1px rgba(255, 230, 150, .2)) brightness(.8); } }
+  .navidad .tipos, .navidad .cierre { position: relative; }
+  .navidad .tipos .contenedor, .navidad .cierre .contenedor { padding-top: 1rem; }
+
+  /* Gorro de Santa sobre la corona */
+  .marca { position: relative; }
+  .navidad .gorro { display: block; position: absolute; left: -6px; top: -12px; width: 30px; height: 26px; transform: rotate(-18deg); }
+
+  /* Mensajes de temporada */
+  .aviso-fiestas {
+    display: none; margin: 0 0 1.2rem; padding: .35rem .9rem; border-radius: 999px;
+    background: #E5303A; color: var(--blanco); font-weight: 700; font-size: 1rem;
+  }
+  .navidad .aviso-fiestas { display: inline-block; }
+
+  /* Árbol en el cierre */
+  .navidad .arbol { display: block; width: 150px; margin: 0 auto 1.5rem; }
+  .navidad .saludo { color: var(--guante); font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.4rem; margin: 2.5rem auto 0; }
   .navidad .portada {
     position: relative; overflow: hidden;
     background: linear-gradient(180deg, #0B1238 0%, #1F2A6B 75%, #33408C 100%);
@@ -139,7 +166,7 @@
   .navidad .portada .contenedor { position: relative; z-index: 2; }
   .navidad .portada h1 { color: var(--blanco); }
   .navidad .portada .bajada { color: #D7DCF2; }
-  .navidad #nieve { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .navidad #nieve { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
   .navidad .adorno-navidad {
     display: block; position: absolute; z-index: 0; pointer-events: none;
     top: clamp(1rem, 4vw, 3rem); right: clamp(-2rem, 2vw, 4rem);
@@ -158,7 +185,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .navidad .adorno-navidad { animation: none; }
+    .navidad .adorno-navidad, .navidad .luces { animation: none; }
   }
 </style>
 </head>
@@ -168,6 +195,7 @@
   <div class="contenedor">
     <a class="marca" href="#inicio" aria-label="Royal Clean Services, inicio">
       <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 20 L4 6 L10 12 L15 2 L20 12 L26 6 L28 20 Z" fill="#F5C518"/></svg>
+      <svg class="gorro" viewBox="0 0 30 26" aria-hidden="true"><path d="M3 20 Q8 4 20 3 Q27 4 27 14 L22 12 Q16 8 13 20 Z" fill="#E5303A"/><rect x="1" y="18" width="16" height="6" rx="3" fill="#fff"/><circle cx="26" cy="15" r="3.5" fill="#fff"/></svg>
       Royal Clean Services
     </a>
     <a class="barra-tel" href="https://wa.me/50488261173">8826-1173</a>
@@ -176,7 +204,7 @@
 
 <main id="inicio">
   <section class="portada">
-    <canvas id="nieve" aria-hidden="true"></canvas>
+    <div class="luces" aria-hidden="true"></div>
     <!-- Luna con Santa en su trineo (dibujo propio en SVG) -->
     <svg class="adorno-navidad" viewBox="90 -30 300 270" aria-hidden="true">
       <circle cx="242" cy="105" r="135" fill="#FFF4CC" opacity=".12"/>
@@ -199,6 +227,7 @@
         <ellipse cx="270" cy="112" rx="20" ry="8" stroke="none"/>
         <path d="M285 108 l10 -14" stroke-width="5"/>
         <ellipse cx="300" cy="91" rx="8" ry="4.5" stroke="none"/>
+        <circle cx="308" cy="92" r="2.6" fill="#7A4B2A" stroke="none"/>
         <path d="M296 87 l-4 -10 l-5 -3 M292 77 l3 -5 M299 87 l2 -10 l5 -3 M301 77 l-2 -5" fill="none" stroke-width="2"/>
         <path d="M258 117 l-10 10 M264 118 l-6 13 M278 118 l8 11 M283 116 l12 6" stroke-width="3"/>
         <!-- reno 2 -->
@@ -216,6 +245,7 @@
       <path d="M0 80 C 150 50, 260 95, 420 70 S 650 50, 800 78 S 1050 95, 1200 70 V110 H0 Z" fill="#FFFFFF"/>
     </svg>
     <div class="contenedor">
+      <p class="aviso-fiestas">Agenda con tiempo tu limpieza para las fiestas</p>
       <h1>Limpieza de casas, apartamentos y oficinas en Tegucigalpa</h1>
       <p class="bajada">Un equipo de confianza llega con sus propios productos y deja tu casa u oficina lista. Escríbenos y te damos el precio sin compromiso.</p>
       <div class="placa">
@@ -252,6 +282,7 @@
   </section>
 
   <section class="tipos">
+    <div class="luces" aria-hidden="true"></div>
     <div class="contenedor">
       <h2>Tipos de limpieza</h2>
       <ul>
@@ -276,6 +307,7 @@
       <h2>Forros para muebles</h2>
       <p>Fabricamos forros elásticos con faldón que se ponen y se quitan fácil. Protegen tu sofá de manchas y le dan un aspecto nuevo a tu sala.</p>
       <p class="nota-forros">Tú eliges el color y el diseño: lo hacemos como lo pidas.</p>
+      <p class="solo-navidad nota-forros">Recibe a tu familia esta Navidad con la sala renovada.</p>
       <div class="lugares">
         <div class="lugar">
           <h3>Pequeño</h3>
@@ -344,7 +376,21 @@
   </section>
 
   <section class="cierre">
+    <div class="luces" aria-hidden="true"></div>
     <div class="contenedor">
+      <!-- Árbol de Navidad con regalos (dibujo propio en SVG) -->
+      <svg class="arbol solo-navidad" viewBox="0 0 150 170" aria-hidden="true">
+        <path d="M75 18 L118 70 H32 Z" fill="#1E7A3C"/>
+        <path d="M75 45 L128 105 H22 Z" fill="#23904A"/>
+        <path d="M75 78 L138 142 H12 Z" fill="#2AA557"/>
+        <rect x="66" y="142" width="18" height="16" fill="#7A4B2A"/>
+        <path d="M75 2 l4.5 9.5 10.5 1.2 -7.8 7 2.2 10.3 -9.4 -5.3 -9.4 5.3 2.2 -10.3 -7.8 -7 10.5 -1.2 z" fill="#F5C518"/>
+        <circle cx="62" cy="60" r="4" fill="#E5303A"/><circle cx="88" cy="64" r="4" fill="#F5C518"/>
+        <circle cx="50" cy="95" r="4.5" fill="#3B9BF6"/><circle cx="80" cy="92" r="4.5" fill="#E5303A"/><circle cx="104" cy="98" r="4.5" fill="#F5C518"/>
+        <circle cx="40" cy="132" r="5" fill="#F5C518"/><circle cx="70" cy="126" r="5" fill="#3B9BF6"/><circle cx="98" cy="130" r="5" fill="#E5303A"/><circle cx="120" cy="134" r="5" fill="#fff"/>
+        <rect x="18" y="146" width="30" height="22" rx="2" fill="#E5303A"/><rect x="31" y="146" width="4" height="22" fill="#F5C518"/>
+        <rect x="100" y="150" width="34" height="18" rx="2" fill="#3B9BF6"/><rect x="115" y="150" width="4" height="18" fill="#fff"/>
+      </svg>
       <h2>¿Listo para tener tu lugar limpio?</h2>
       <p>Escríbenos y te respondemos con tu precio.</p>
       <a class="numero" href="https://wa.me/50488261173?text=Hola%2C%20quiero%20cotizar%20una%20limpieza">8826-1173</a>
@@ -352,9 +398,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
         Cotizar por WhatsApp
       </a>
+      <p class="saludo solo-navidad">¡Feliz Navidad y próspero año nuevo!</p>
     </div>
   </section>
 </main>
+<canvas id="nieve" aria-hidden="true"></canvas>
 
 <footer>
   Royal Clean Services · Tegucigalpa, Honduras
@@ -365,16 +413,16 @@
   if (document.body.classList.contains("navidad")) {
     const lienzo = document.getElementById("nieve");
     const ctx = lienzo.getContext("2d");
+    // Si la persona pidió "reducir movimiento" en su aparato, no hay nieve
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let copos = [];
-    let visible = true;
 
     function preparar() {
       const escala = window.devicePixelRatio || 1;
       lienzo.width = lienzo.clientWidth * escala;
       lienzo.height = lienzo.clientHeight * escala;
       ctx.setTransform(escala, 0, 0, escala, 0, 0);
-      const cantidad = Math.min(90, Math.round(lienzo.clientWidth / 12));
+      const cantidad = Math.min(70, Math.round(lienzo.clientWidth / 14));
       copos = Array.from({ length: cantidad }, () => ({
         x: Math.random() * lienzo.clientWidth,
         y: Math.random() * lienzo.clientHeight,
@@ -387,16 +435,20 @@
     function dibujar() {
       const w = lienzo.clientWidth, h = lienzo.clientHeight;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      // Blanco con borde celeste: se ve sobre fondo oscuro y sobre fondo blanco
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.strokeStyle = "rgba(120, 155, 200, 0.55)";
+      ctx.lineWidth = 1;
       for (const c of copos) {
         ctx.beginPath();
         ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
       }
     }
 
     function mover() {
-      if (visible) {
+      if (!document.hidden) {
         const w = lienzo.clientWidth, h = lienzo.clientHeight;
         for (const c of copos) {
           c.fase += 0.01;
@@ -409,15 +461,13 @@
       requestAnimationFrame(mover);
     }
 
-    preparar();
     if (quieto) {
-      dibujar();
+      lienzo.remove();
     } else {
-      // Pausa la nieve cuando la portada no se ve (ahorra batería)
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(lienzo);
+      preparar();
       requestAnimationFrame(mover);
+      addEventListener("resize", preparar);
     }
-    addEventListener("resize", () => { preparar(); dibujar(); });
   }
 
   // ===== FOTOS =====
