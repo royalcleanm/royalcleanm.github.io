@@ -127,10 +127,42 @@
   .numero { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(2.6rem, 9vw, 4.5rem); color: var(--guante); text-decoration: none; display: block; margin: .2em 0 .4em; }
   footer { background: var(--azul-hondo); color: #9AA3CC; text-align: center; font-size: .95rem; padding: 1.5rem 16px 2.5rem; border-top: 1px solid #2A3470; }
 
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* ===== TEMA DE NAVIDAD =====
+     Para quitarlo: borra la palabra "navidad" de <body class="navidad"> */
+  .adorno-navidad, .nieve-suelo, #nieve { display: none; }
+  .navidad .portada {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #0B1238 0%, #1F2A6B 75%, #33408C 100%);
+    border-bottom: none;
+    padding-bottom: clamp(5rem, 12vw, 8rem);
+  }
+  .navidad .portada .contenedor { position: relative; z-index: 2; }
+  .navidad .portada h1 { color: var(--blanco); }
+  .navidad .portada .bajada { color: #D7DCF2; }
+  .navidad #nieve { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .navidad .adorno-navidad {
+    display: block; position: absolute; z-index: 0; pointer-events: none;
+    top: clamp(1rem, 4vw, 3rem); right: clamp(-2rem, 2vw, 4rem);
+    width: clamp(200px, 30vw, 400px);
+    animation: flotar 6s ease-in-out infinite;
+  }
+  .navidad .nieve-suelo {
+    display: block; position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1;
+    width: 100%; height: clamp(50px, 9vw, 110px); pointer-events: none;
+  }
+  @keyframes flotar { 50% { transform: translateY(-10px); } }
+  @media (max-width: 700px) {
+    .navidad .portada { padding-top: 200px; }
+    .navidad .adorno-navidad { width: 190px; top: .5rem; right: auto; left: 50%; margin-left: -95px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .navidad .adorno-navidad { animation: none; }
+  }
 </style>
 </head>
-<body>
+<body class="navidad">
 
 <header class="barra">
   <div class="contenedor">
@@ -144,6 +176,45 @@
 
 <main id="inicio">
   <section class="portada">
+    <canvas id="nieve" aria-hidden="true"></canvas>
+    <!-- Luna con Santa en su trineo (dibujo propio en SVG) -->
+    <svg class="adorno-navidad" viewBox="90 -30 300 270" aria-hidden="true">
+      <circle cx="242" cy="105" r="135" fill="#FFF4CC" opacity=".12"/>
+      <circle cx="242" cy="105" r="118" fill="#FFF4CC" opacity=".95"/>
+      <g fill="#0B1238" stroke="#0B1238" stroke-linecap="round">
+        <!-- trineo -->
+        <path d="M120 120 h58 q12 0 15 -14 l4 -16 h9 l-6 22 q-5 20 -24 20 h-56 z" stroke="none"/>
+        <path d="M110 146 h92 q10 0 13 -9" fill="none" stroke-width="4"/>
+        <path d="M135 133 v13 M185 133 v13" stroke-width="3"/>
+        <!-- Santa -->
+        <ellipse cx="150" cy="104" rx="16" ry="15" stroke="none"/>
+        <circle cx="152" cy="84" r="9" stroke="none"/>
+        <path d="M144 80 L160 62 L164 80 Z" stroke="none"/>
+        <circle cx="160" cy="61" r="3.5" stroke="none"/>
+        <!-- saco de regalos -->
+        <path d="M118 120 q-6 -26 8 -30 q10 -2 12 12 l2 18 z" stroke="none"/>
+        <!-- riendas -->
+        <path d="M166 100 Q 230 95 262 108 M262 108 Q 300 100 325 104" fill="none" stroke-width="1.5"/>
+        <!-- reno 1 -->
+        <ellipse cx="270" cy="112" rx="20" ry="8" stroke="none"/>
+        <path d="M285 108 l10 -14" stroke-width="5"/>
+        <ellipse cx="300" cy="91" rx="8" ry="4.5" stroke="none"/>
+        <path d="M296 87 l-4 -10 l-5 -3 M292 77 l3 -5 M299 87 l2 -10 l5 -3 M301 77 l-2 -5" fill="none" stroke-width="2"/>
+        <path d="M258 117 l-10 10 M264 118 l-6 13 M278 118 l8 11 M283 116 l12 6" stroke-width="3"/>
+        <!-- reno 2 -->
+        <ellipse cx="328" cy="108" rx="20" ry="8" stroke="none"/>
+        <path d="M343 104 l10 -14" stroke-width="5"/>
+        <ellipse cx="358" cy="87" rx="8" ry="4.5" stroke="none"/>
+        <path d="M354 83 l-4 -10 l-5 -3 M350 73 l3 -5 M357 83 l2 -10 l5 -3 M359 73 l-2 -5" fill="none" stroke-width="2"/>
+        <path d="M316 113 l-10 10 M322 114 l-6 13 M336 114 l8 11 M341 112 l12 6" stroke-width="3"/>
+      </g>
+      <circle cx="366" cy="88" r="3" fill="#E5303A"/>
+    </svg>
+    <!-- Nieve acumulada abajo -->
+    <svg class="nieve-suelo" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60 C 120 20, 220 70, 340 45 S 560 15, 680 50 S 900 80, 1020 40 S 1150 30, 1200 50 V110 H0 Z" fill="#DCE8F5"/>
+      <path d="M0 80 C 150 50, 260 95, 420 70 S 650 50, 800 78 S 1050 95, 1200 70 V110 H0 Z" fill="#FFFFFF"/>
+    </svg>
     <div class="contenedor">
       <h1>Limpieza de casas, apartamentos y oficinas en Tegucigalpa</h1>
       <p class="bajada">Un equipo de confianza llega con sus propios productos y deja tu casa u oficina lista. Escríbenos y te damos el precio sin compromiso.</p>
@@ -290,6 +361,65 @@
 </footer>
 
 <script>
+  // ===== NIEVE (solo si el tema de navidad está activo) =====
+  if (document.body.classList.contains("navidad")) {
+    const lienzo = document.getElementById("nieve");
+    const ctx = lienzo.getContext("2d");
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let copos = [];
+    let visible = true;
+
+    function preparar() {
+      const escala = window.devicePixelRatio || 1;
+      lienzo.width = lienzo.clientWidth * escala;
+      lienzo.height = lienzo.clientHeight * escala;
+      ctx.setTransform(escala, 0, 0, escala, 0, 0);
+      const cantidad = Math.min(90, Math.round(lienzo.clientWidth / 12));
+      copos = Array.from({ length: cantidad }, () => ({
+        x: Math.random() * lienzo.clientWidth,
+        y: Math.random() * lienzo.clientHeight,
+        r: 1 + Math.random() * 2.8,
+        vy: 0.3 + Math.random() * 0.9,
+        fase: Math.random() * Math.PI * 2,
+      }));
+    }
+
+    function dibujar() {
+      const w = lienzo.clientWidth, h = lienzo.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      for (const c of copos) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function mover() {
+      if (visible) {
+        const w = lienzo.clientWidth, h = lienzo.clientHeight;
+        for (const c of copos) {
+          c.fase += 0.01;
+          c.y += c.vy;
+          c.x += Math.sin(c.fase) * 0.4;
+          if (c.y > h + 5) { c.y = -5; c.x = Math.random() * w; }
+        }
+        dibujar();
+      }
+      requestAnimationFrame(mover);
+    }
+
+    preparar();
+    if (quieto) {
+      dibujar();
+    } else {
+      // Pausa la nieve cuando la portada no se ve (ahorra batería)
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(lienzo);
+      requestAnimationFrame(mover);
+    }
+    addEventListener("resize", () => { preparar(); dibujar(); });
+  }
+
   // ===== FOTOS =====
   // Para agregar fotos: guárdalas en la carpeta "fotos" y escribe aquí
   // el nombre del archivo y una descripción corta. Ejemplo:
